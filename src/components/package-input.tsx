@@ -35,9 +35,10 @@ export default function PackageInput({
   }, [input, onSubmit]);
 
   useEffect(() => {
+    const ref = debounceRef;
     return () => {
-      if (debounceRef.current) {
-        clearTimeout(debounceRef.current);
+      if (ref.current) {
+        clearTimeout(ref.current);
       }
     };
   }, []);
